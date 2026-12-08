@@ -14,7 +14,7 @@ const musician = {
   title={musician.name}
   description="Ficha de Marcus Miller, bajista, productor, clarinetista..."
 >
-  <article class="container musician-page">
+  <article class="container src/pages/musicos/marcus-miller.astromusician-page">
     <a class="back-link" href={withBase('/musicos/')}>← Volver a los músicos</a>
 
     <header class="profile">
@@ -74,11 +74,7 @@ const musician = {
       <h2>Discos relacionados</h2>
 
       <a class="album-card" href={withBase('/discos/renaissance/')}>
-        <img
           <img src={withBase('/images/discos/renaissance.jpg')} alt="Portada del álbum Renaissance" loading="lazy"/>
-          alt="Portada del álbum Renaissance"
-          loading="lazy"
-        />
         <div>
           <h3>Renaissance</h3>
           <p>Marcus Miller · 2012</p>

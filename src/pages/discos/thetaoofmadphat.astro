@@ -1,0 +1,316 @@
+
+---
+import Layout from '../../layouts/Layout.astro';
+import { withBase } from '../../utils/paths';
+
+const album = {
+  title: 'The Tao Of Mad Phat',
+  artist: 'Steve Coleman and The Five Elements',
+  year: 1993,
+  label: 'Novus Records',
+  style: 'M-Base · Jazz · Funk ',
+  cover: withBase('/images/discos/Tomp.jpg'),
+  musicians: [
+    { name: 'Steve Coleman', role: 'Saxofón Alto', href: withBase('/musicos/steve-coleman/') },
+    { name: 'The Five elements', role: 'Grupo musical', href: withBase('/musicos/five-elements/') }
+  ],
+};
+---
+
+<Layout
+  title={`${album.title} · ${album.artist}`}
+  description="Disfrutando el álbum de Steve Coleman, Tao of Mad Phat, un directo en un estudio publicado en el año 1993."
+>
+  <article class="container album-page">
+    <a class="back-link" href={withBase('/discos/')}>← Volver a los discos</a>
+
+    <header class="album-header">
+      <div class="cover-column">
+        <img class="cover" src={album.cover} alt={`Portada de ${album.title}, de ${album.artist}`} />
+        <p class="cover-caption">LA MAGIA DE UN DIRECTO EN UNA GRABACION DE ESTUDIO</p>
+      </div>
+
+      <div class="album-details">
+        <p class="eyebrow">EL ÁLBUM</p>
+        <h1>{album.title}</h1>
+        <p class="artist">{album.artist}</p>
+        <p class="year">{album.year}</p>
+        <div class="rule"></div>
+
+        <dl>
+          <dt>Estilo</dt>
+          <dd>{album.style}</dd>
+          <dt>Discográfica</dt>
+          <dd>{album.label}</dd>
+        </dl>
+
+        <h2>Los músicos</h2>
+        <ul class="musician-list">
+          {album.musicians.map((musician) => (
+            <li>
+              <a href={musician.href}>
+                <span>{musician.name}</span>
+                <small>{musician.role}</small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </header>
+
+    
+    <div class="article-body">
+      <p class="eyebrow">LOS SENTIMIENTOS QUE SE TRASMITEN EN UN DIRECTO EN UNA GRABACIÓN DE ESTUDIO</p>
+      <h2>La grabación de un directo en un estudio: Lo mejor de los dos mundos</h2>
+
+      <p>
+        En este disco, <em>Steve Coleman</em>, quiso capturar la magia que surge en un directo, en la que los músicos 
+        interactúan con el público, con la calidad de grabación que se realiza en un estudio.
+        Para ello, él y los <em>Five elements</em>, grabaron el disco en 3 días, en el estudio de Brooklyn,<em>System Tow Recording Studio</em> , 
+        con una pequeña cantidad de personas como público,
+        de esta forma trata de capturar ese vínculo que surge entre el público y los músicos en un directo.
+        </p>
+        <p>
+        Este disco fue publicado en 1993 con el nombre de <em>The Tao Of Mad Phat</em>, por Novus Records. El disco se compone de canciones que pueden 
+        durar 15 minutos a otras que apenas duran uno. Esto junto con lo bien enlazados que están todos los temas, hace que apetezca escucharlo de principio a fin.
+        Es un disco con una alta complejidad en la composición y la armonía, con muchas tensiones, que parece componerse directamente en el momento en el que se toca,
+        esto facilita que cada músico pueda expresarse libremente.
+        Canciones muy largas con una base rítmica muy marcada y repetitiva, permite a los músicos divagar por cada canción, para una vez finalizada la expresión de sus 
+        sentimientos poder volver a la conversación con sus compañeros.
+        Es como si todos los músicos estuvieran hablando sobre un mismo tema y, de repente, pudiéramos escuchar los pensamientos internos de uno de ellos para luego volver a 
+        la conversación conjunta.
+        Hay tanta libertad en el disco, que se puede escuchar en una canción como los músicos hablan entre si para acordar el tono de la misma, cosa que se 
+        utiliza bastante en la improviscaion, de forma que todos los músicos puedan estar en la misma escala y tocar unidos.
+      </p>
+      <p>
+        En mi caso este disco me encanta tanto por la complejidad musical, intentando crear tensiones para descolocar al oyente, como por como intenta conectar profundamente 
+        con el público, consiguiendo, en mi caso, querer ser participe de esa conversación y absorber toda la información que quieren transmitir.
+      </p>
+        <p>
+        Tuve la suerte de ir a un concierto de <em>Steve Colemant and The Five Elements</em>, y pude ser testigo de esa conexión que tanto le gusta a <em>Steve Coleman</em>, y de
+        como le gusta crear en cada directo, de hecho, animó a subir a un músico como invitado, el cual se animó, y pude disfrutar de <em>Steve Coleman</em> y <em>Ray Coltrane</em>
+        hijo de <em>John Coltrane</em>, en un mismo escenario.
+      </p>
+  
+      <h2>Las personas detrás del sonido</h2>
+
+      <p>
+        En el disco se nota una simbiosis perfecta entre <em>Steve Coleman</em> y <em>The Five Elements</em>
+      </p>
+
+      <p>
+        <a href={withBase('/musicos/steve-coleman/')}>Steve Coleman</a>, Saxofonista alto de renombre, que se une a los músicos de
+        <a href={withBase('/musicos/five-elements/')}>The Five Elements</a> consiguendo hacer uno de los discos que mas me gustan de todos los que he escuchado, y de los que no me 
+        cansaré de escuchar
+      </p>
+
+
+      <h2>Una canción con imagen: Little girl on fire</h2>
+      <p>
+        El disco cierra con una canción donde el saxo de <em>Steve Coleman</em> esta simplemente increíble, acompañado por una batería
+        más jazzera que el resto del disco. Esta canción me evoca a la tipica imagen de un club de jazz donde dos personas conectan con 
+        la mirada, de una forma profunda y guiada por esta música, que les hace abrirse entre ellos, imaginando una vida juntos, matrimonio
+        familia, casa con jardin... lo tipico de las peliculas y esta cancion es la banda sonoras de sus vidas. Al finalizar la cancion ambos
+        añoran esa vida que no han poddo disfrutar.
+      </p>
+
+      <h2>Mi canción favorita: Incantation y Laid Back Schematics</h2>
+
+      <p class="placeholder">      
+        La característica de este disco  es que las canciones estan muy bien ligadas entre si, por eso me cuesta poder elegir solo una, por eso
+        he decidido elegir la combinacion de <em>Incantation</em> y <em>Laid Back Schematics</em>.
+        La primera es mas tranquila, en la que parecen tratar de ahondar en tu espiritu, conectar directamente con el, luego una vez creado ese vinculo,
+        trata de animar y guiar hacia la alegria es espirtu, con un <em>groove</em> mas vivo y marcado en <em>Laid Back</em>, esta fuertemente guiado por
+        el bajo y en el que poco a poco se van incorporando todos los musicos hablando entre ellos para conectar e ir todos a una.
+        Es como si el bajista marca la senda, mentras que el resto de musicos van creando los detalles del paisaje, arboles, hojas, piedras...
+        </p>
+      <p class="editorial-note">
+        Puedes leer sobre la grabacion del disco <a href="https://m-base.com/recordings/the-tao-of-mad-phat/">aqui</a>.
+            </p>
+
+    </div>
+  </article>
+
+  
+<style>
+  .album-page {
+    padding-top: 38px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 32px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+.album-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(28px, 4vw, 58px);
+  align-items: start;
+}
+
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .cover-caption {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .album-details {
+    padding-top: 8px;
+    min-width: 0;
+  }
+
+  h1 {
+    margin: 10px 0 0;
+    font-family: var(--serif);
+    font-size: clamp(48px, 5.5vw, 72px);
+    font-weight: 500;
+    line-height: 1.08;
+  }
+
+  .artist {
+    margin: 10px 0 0;
+    font-size: 25px;
+  }
+
+  .year {
+    color: var(--muted);
+    letter-spacing: 3px;
+  }
+
+  .rule {
+    width: 48px;
+    height: 1px;
+    margin: 20px 0;
+    background: var(--gold);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 10px 12px;
+    font-size: 13px;
+  }
+
+  dt {
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .album-details h2,
+  .article-body h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+  }
+
+  .album-details h2 {
+    margin-top: 26px;
+    margin-bottom: 12px;
+    font-size: 22px;
+  }
+
+.musician-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 200px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--surface);
+  padding-right: 10px;
+}
+
+.musician-list li {
+  border-top: 1px solid var(--line);
+}
+
+.musician-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0;
+}
+
+.musician-list small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+  .article-body {
+    max-width: 720px;
+    margin: 85px auto 0;
+    font-size: 16px;
+    line-height: 1.95;
+  }
+
+  .article-body h2 {
+    margin-top: 45px;
+    margin-bottom: 12px;
+    font-size: 32px;
+    line-height: 1.3;
+  }
+
+  .article-body p {
+    color: #d2cabc;
+  }
+
+  .article-body a {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .article-body em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+  .placeholder,
+  .editorial-note {
+    padding: 16px;
+    border-left: 2px solid var(--gold);
+    background: var(--surface);
+  }
+
+  .editorial-note {
+    margin-top: 45px;
+    font-size: 12px;
+  }
+
+  @media (min-width: 1200px) {
+    .album-header {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 48px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .album-header {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .cover {
+      max-width: 550px;
+    }
+
+    .album-details {
+      padding-top: 0;
+    }
+
+    .article-body {
+      margin-top: 55px;
+    }
+  }
+</style>
+</Layout>

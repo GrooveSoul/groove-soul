@@ -1,0 +1,243 @@
+
+---
+import Layout from '../../layouts/Layout.astro';
+import { withBase } from '../../utils/paths';
+
+const musician = {
+  name: 'Steve Colemna',
+  role: 'Saxofonista',
+  image: withBase('/images/musicos/SteveColeman.jpg'),
+};
+---
+
+<Layout
+  title={musician.name}
+  description="Ficha de Steve Coleman, Saxofonista Alto, compositor."
+>
+  <article class="container src/pages/musicos/steve-coleman.astromusician-page">
+    <a class="back-link" href={withBase('/musicos/')}>← Volver a los músicos</a>
+
+    <header class="profile">
+      <div class="portrait">
+        <img src={musician.image} alt={`Retrato de ${musician.name}`} />
+      </div>
+
+      <div class="profile-info">
+        <p class="eyebrow">DETRÁS DEL SONIDO</p>
+        <h1>{musician.name}</h1>
+        <p class="role">{musician.role}</p>
+        <div class="rule"></div>
+     <blockquote class="musician-quote">
+  “The sound has to do with physicality, with the structure of your body. But it mostly had to do with the experience, and with what the person has experienced in one’s life. And the sound is somehow some kind of reflection of that.”
+  <cite>Steve Coleman</cite>
+</blockquote>
+      </div>
+    </header>
+
+    <section class="biography">
+      <p class="eyebrow">SU HISTORIA</p>
+      <h2>Creatividad e inovación como forma de expresión</h2>
+
+      <p>
+        Steve Coleman, es un saxofonísta nacido en Chicago en 1956. Creció escuchando jazz, bues, soul, funk... empezó tocano el violín para mas tarde decidir cambar al saxofón alto, 
+        con el que desarrollaría su carrera profesional.
+
+        En su etapa de estudiante ya descubrió su interés por la improvisación, por lo que uso la música de grandes masestros como <em>Charlie Parker</em> como influencia.
+        En Chicago empezó a sentir que su música estaba estancada, sintiéndose insatifecho, por ello decidió mudarse a Nueva York.
+    </p>
+    <p>
+        En su etapa en Nueva York comenzó a tocar en big bands y con la influencia de <em>Von Freeman</em>, <em>Bunky Green</em>, <em>Thad Jones</em>, <em>Sam Rivers</em> y <em>Doug Hammond</em>
+        además de escuchando a maestros de la improvisación de África Occidental, hizó que diera una vuelta a su música.
+    </p>
+    <p>
+        Los siguientes 4 años, <em>Coleman</em> se pasó mucho tiempo tocando en las calles de Nueva York con un grupo y el trompetista 
+        <em>Graham Haynes</em>, mas tarde se convertirian en <em>Steve Colenman and the Five Elements</em>.
+    
+        Con ete grupo <em>Coleman</em> creó el concepto de <em>M-Base</em>, una forma de improvisar que consistía en crear una estructura
+        de bucles anidadas y en crear música a través de la experiencia del músico para improvisar.
+    </p>
+    <p>
+        Entre los 80 y los 90, <em>Coleman</em>, con motivo de su investigación para aumentar su conocimiento en la improvisacón, con nuevas herramientas, 
+        creó <em>The improviser</em>, un software informático que fue capaz de crear improvisaciones, estructuras armónicas y ritmos de bateria
+        utilizando inteligencia artifical basándose en teorías musicales que el propia <em>Coleman</em> había desarrollado.
+    </p>
+    <p>
+        Es por este afán de aprendizaje y conexión que posee <em>Coleman</em> que es uno de mis saxofonistas favoritos, notándese en cada obra
+        su interés en la improvisación y en la capacidad de los músicos para la expresar su experiencia a través de su instrumento.
+    </p>
+ <div class="editorial-note">
+  <strong>Para saber más</strong>
+  <ul>
+    <li>
+      <a href="https://m-base.com/" target="_blank" rel="noopener noreferrer">
+        Web oficial de M-Base ↗
+      </a>
+    </li>
+    <li>
+      <a href="https://es.wikipedia.org/wiki/Steve_Coleman" target="_blank" rel="noopener noreferrer">
+        Biografía en Wikipedia ↗
+      </a>
+    </li>
+  </ul>
+</div>
+    </section>
+
+    <section class="related">
+      <p class="eyebrow">EN GROOVE SOUL</p>
+      <h2>Discos relacionados</h2>
+
+      <a class="album-card" href={withBase('/discos/thetaoofmadphat/')}>
+          <img src={withBase('/images/discos/Tomp.jpg')} alt="Portada del álbum The Tao of mad phat" loading="lazy"/>
+        <div>
+          <h3>The tao of mad phat</h3>
+          <p>Steve Coleman · 1993</p>
+          <span class="text-link">Leer el artículo ↗</span>
+        </div>
+      </a>
+    </section>
+  </article>
+
+  <style>
+    .musician-page {
+      padding-top: 38px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 32px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .profile {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      gap: clamp(28px, 6vw, 75px);
+      align-items: center;
+    }
+
+    .portrait {
+      background: var(--surface);
+    }
+
+    .portrait img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    h1 {
+      margin: 12px 0;
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 68px);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .role {
+      color: var(--gold);
+    }
+    .rule {
+      width: 48px;
+      height: 1px;
+      margin: 25px 0;
+      background: var(--gold);
+    }
+
+    .biography,
+    .related {
+      max-width: 760px;
+      margin: 80px auto 0;
+    }
+
+    .biography h2,
+    .related h2 {
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 500;
+    }
+
+    .biography p:not(.eyebrow) {
+      color: #d2cabc;
+      line-height: 1.9;
+    }
+
+    .editorial-note {
+      padding: 16px;
+      border-left: 2px solid var(--gold);
+      background: var(--surface);
+      font-size: 13px;
+    }
+
+    .album-card {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 22px;
+      align-items: center;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .album-card img {
+      width: 100%;
+    }
+
+    .album-card h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 500;
+    }
+
+    .album-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      .profile {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait img {
+        max-height: 500px;
+      }
+    }
+.musician-quote {
+  margin: 28px 0 0;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.musician-quote cite {
+  display: block;
+  margin-top: 12px;
+  text-align: right;
+  font-family: sans-serif;
+  font-size: 13px;
+  font-style: normal;
+  color: var(--gold);
+}
+.editorial-note ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+
+.editorial-note a {
+  color: var(--gold);
+}
+.album-card {
+  transition: opacity 0.2s ease;
+}
+
+.album-card:hover {
+  opacity: 0.75;
+}
+.biography em {
+  color: var(--gold);
+}
+  </style>
+</Layout>

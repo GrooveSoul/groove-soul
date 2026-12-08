@@ -4,31 +4,31 @@ import Layout from '../../layouts/Layout.astro';
 import { withBase } from '../../utils/paths';
 
 const album = {
-  title: 'TITULO_DISCO',
-  artist: 'MUSICO',
-  year: 'AÑO',
-  label: 'DISCOGRAFICA',
-  style: 'ESTILO',
-  cover: '/images/discos/IMAGEN_DISCO.jpg',
+  title: 'TITULO',
+  artist: 'ARTISTA',
+  year: 1957,
+  label: 'Discografica',
+  style: 'ESTILOS · MUSICALES',
+  cover: withBase('/images/discos/IMAGEN.jpg'),
   musicians: [
-    { name: 'NOMBRE MUSICO', role: 'INSTRUMENTOS', href: 'RUTA_MUSICO' },
-    { name: 'NOMBRE MUSICO2', role: 'INSTRUMENTOS', href: 'RUTA_MUSICO2' },
-    { name: 'NOMBRE MUSICO3', role: 'INSTRUMENTOS', href: 'RUTA_MUSICO3' }
+    { name: 'NOMBRE', role: 'INSTRUMENTOS QUE TOCA', href: withBase('/musicos/ruta-musico/') },
+    { name: 'NOMBRE2', role: 'INSTRUMENTOS QUE TOCA2', href: withBase('/musicos/ruta-musico2/') },
+    { name: 'NOMBRE3', role: 'INSTRUMENTOS QUE TOCA3' }
   ],
 };
 ---
 
 <Layout
   title={`${album.title} · ${album.artist}`}
-  description="DESCRIPCION DEL DISCO"
+  description="Una mirada personal a renaissance, el álbum de Marcus Miller publicado en el año 2012."
 >
   <article class="container album-page">
-    <a class="back-link" href="/discos/">← Volver a los discos</a>
+    <a class="back-link" href={withBase('/discos/')}'>← Volver a los discos</a>
 
     <header class="album-header">
       <div class="cover-column">
         <img class="cover" src={album.cover} alt={`Portada de ${album.title}, de ${album.artist}`} />
-        <p class="cover-caption">SUBTITULO DEL DISCO</p>
+        <p class="cover-caption">UN DISCO, MUCHAS FORMAS DE SENTIRLO</p>
       </div>
 
       <div class="album-details">
@@ -61,50 +61,77 @@ const album = {
 
     
     <div class="article-body">
-      <p class="eyebrow">UNA FRASE DEL DISCO</p>
-      <h2>TITULO1</h2>
+      <p class="eyebrow">UNA FUSION DE RITMOS PREDOMINADOS POR EL JAZZ Y EL FUNK</p>
+      <h2>Una ruta guiada por un bajo magistral</h2>
 
       <p>
-        cositas, <em>del disco</em> y mas cositas del disco.
+        Publicado en el año 2012, <em>Renaissance</em> fue publicado 5 años despues de su anterior disco, e intento,
+        en este disco, a la hora de grabarlo dar más importacia a la interpretación fernte a la grabación de 
+        estudio habitual. Este es uno de mis discos favoritos, por esto he decidido que sea el primero en esta colección de 
+        discos increíbles.
         </p>
         <p>
-        Contamos cosas del disco y de los musicos con cosas que <em>resaltar</em> 
+        Con un claro protagonismo del bajo, como es obvio, Marcus creó este disco
+        con una fusión muy rica de diversos estilos donde predominan el Funk, el Soul y el Jazz
+        pero no solo esto ya que queria transmitir que la musica es un lenuaje universal y que
+        fusionar musicas de difernetes culturas no hace mas que enriquecer a la música.
+        Por esto se pueden encontrar pinceladas de otros estilos, como en
+        la canción <em>Setembro</em> donde puede percibirse influencias de musica cubana
+        y brasileña incluyendo coros en castellano como en el son cubano.
       </p>
+      <p>Otra canción que me gustaría destacar es <em>Slippin' into Darkness</em> la cual hace guiños 
+      a la canción de Bob Marley <em>Get Up, Stand Up</em> sonando en ocasiones partes de esta cancion, intercaladas
+      con la propia canción</p>
 
-      
+      <p>
+        Aunque el bajo es el conductor de los temas, <em>Marcus</em>, sabe dar protagonismo a los vientos
+        utilizándolos para dominar en ocasiones por completo la canción o darle más fuerza a 
+        ciertas partes. De hecho en la canción <em>CEE-TEE-EYE</em> es el propio Marcus Miller el que
+        toca el clarinete.
+      </p>
 
 
       <h2>Las personas detrás del sonido</h2>
 
       <p>
-        COSAS DE LOS MUSICOS
+        En este disco la parte musical no solo es mérito de Marcus Miller, gran artífice de todo,
+        si no de otros músicos que aportan sus características y personalidades
+        en diferentes canciones, algunos siendo protagonistas de algunas de estas.
       </p>
 
       <p>
-        PUES MUSICOSA y su pathh <a href="/musicos/alex-han/">Alex Han</a>,
-        y mas cosas de los musicos
+        Uno de esos nombres es <a href={withBase('/musicos/alex-han/')}>Alex Han</a>,
+        cuyo trabajo al saxofón alto forma parte del universo musical del disco, 
+        sabiendo cuando coger protagonismo y cuando ser un acompañamiento que de fuerza
+        la canción creada por Marcus Miller.
       </p>
 
       <p>
-        Otra musico<a href="/musicos/gretchen-parlato/">Gretchen Parlato</a>,
+        Otra que me gustaría destacar es la voz de <a href={withBase('/musicos/gretchen-parlato/')}>Gretchen Parlato</a>,
         que se puede escuchar en la canción <em>Setembro</em>
       </p>
 
-      <h2>Una canción con imagen: que me trasporte a algunsitio o algo que vontar de ellas</h2>
+      <h2>Una canción con imagen: Revelation</h2>
       <p>
-        Historia de una cancion y  demas <em>Cosas importantes</em> y demas.
+        La música tiene un esa cualidad que, en ocasiones, nos ayuda a construir paisajes, momentos, o nos lleva a recuerdos del pasado.
+        En este disco <em>Revelation</em> con esa combinación de sonidos emitidos por el bajo y el saxofón son capaces de
+        trasladarme a una noche de verano en el Albaicín, con una Alhambra iluminada de fondo.
       </p>
 
-      <h2>Mi cancion favorita</h2>
+      <h2>Mi canción favorita: Detroit</h2>
 
       <p class="placeholder">      
-        cosas sobre la cancion <em>titulo</em>,y demas cosas de la cancion elegida
+        Aunque hay canciones muy buenas como <em>Revelation</em>, que guiado por el bajo y el saxofón me transporta a 
+        una noche en el albaicín con la Alhambra iluminada de fondo.
+        En este caso, me gustaría destacar <em>Detroit</em>, puedo escuchar 
+        esta canción una y otra vez y es la que me hizo querer descubir más sobre este disco.
+        Me sirve para conseguir animar esos días que cuestan solo por ser días, dándome esa fuerza necesaria y obligándome
+        de forma involuntaria a moverme al ritmo del bajo
       </p>
-
       <p class="editorial-note">
-        Nota: este artículo es una demostración de la estructura. Antes de
-        publicarlo, revisaremos los datos, los créditos y el texto definitivo.
-      </p>
+        Puedes leer una entrevista al propio Marcus Miller sobre el disco <a href="https://www.notreble.com/buzz/2012/08/16/renaissance-man-an-interview-with-marcus-miller/">aqui</a>.
+            </p>
+
     </div>
   </article>
 
